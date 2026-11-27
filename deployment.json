@@ -1,0 +1,32 @@
+{
+  "repo": "portfolio-risk-engine",
+  "title": "Portfolio Risk Engine",
+  "summary": "Covariance estimates, exact empirical expected shortfall, risk attribution, and causal VaR forecast diagnostics.",
+  "image": "docs/assets/risk-evidence.png",
+  "image_kind": "Generated result figure",
+  "architecture": "docs/ARCHITECTURE.md",
+  "portfolio": "docs/PORTFOLIO.md",
+  "ownership": "Original implementation",
+  "evidence": "Numerical references and historical coverage failures are reported together.",
+  "limitation": "Linear hypothetical exposures; no nonlinear instruments, funding, liquidity or formal ES backtest.",
+  "output": "site",
+  "deployment_doc": "docs/DEPLOYMENT.md",
+  "decisions_doc": "docs/DECISIONS.md",
+  "decisions": [
+    [
+      "Fractional empirical tail integration",
+      "Include exactly the worst probability mass and share tied boundary mass consistently.",
+      "Small samples still provide very few effective tail observations."
+    ],
+    [
+      "Declared covariance estimators",
+      "Compare sample, fixed diagonal shrinkage and normalized EWMA under explicit conventions.",
+      "Fixed shrinkage is not an estimated Ledoit-Wolf coefficient."
+    ],
+    [
+      "Strictly past forecast windows",
+      "Score only after a risk forecast has been formed.",
+      "VaR diagnostics do not validate expected shortfall or certify regulatory capital."
+    ]
+  ]
+}
