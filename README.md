@@ -1,7 +1,7 @@
 # Portfolio Risk Engine
 
 <!-- project-navigation:start -->
-[Architecture](docs/ARCHITECTURE.md) · [Design choices](docs/DECISIONS.md) · [Portfolio](docs/PORTFOLIO.md) · [Demo and deployment](docs/DEPLOYMENT.md)
+[Architecture](docs/ARCHITECTURE.md) · [Design choices](docs/DECISIONS.md) · [Portfolio](docs/PORTFOLIO.md) · [Demo and deployment](docs/DEPLOYMENT.md) · [Recorded demo](https://portfolio-risk-engine-a7b.pages.dev)
 <!-- project-navigation:end -->
 
 A local quantitative risk library and forecast audit. It computes one-day portfolio loss measures, attributes risk to exposures, and evaluates causal forecasts against later outcomes. No dashboard, broker connection, API key, or paid service is needed.
