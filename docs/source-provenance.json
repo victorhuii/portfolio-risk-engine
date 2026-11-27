@@ -1,0 +1,23 @@
+{
+  "source": "kenneth_french_current_vintage",
+  "sources": {
+    "industries": {
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/10_Industry_Portfolios_daily_CSV.zip",
+      "retrieved_at": "2026-11-27T14:32:56.013962+00:00",
+      "archive_sha256": "4c79bad80b6f4eee9d08e649ce223d1c51aadd65043b65baca50b54981d38d25",
+      "archive_bytes": 934949,
+      "member": "10_Industry_Portfolios_Daily.csv",
+      "member_sha256": "01cfe3d5e54f6ddfcc3dc84fb793f10f6b0218fe59f780969f4dca84e72e823e"
+    },
+    "factors": {
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_daily_CSV.zip",
+      "retrieved_at": "2026-11-27T14:32:56.574482+00:00",
+      "archive_sha256": "96c23b88e651cbfff3740a53f8225e59ee39893371e96385a1d8125ec2cd9c89",
+      "archive_bytes": 178326,
+      "member": "F-F_Research_Data_Factors_daily.csv",
+      "member_sha256": "3f7910502dd6f188748210e5145d95642de1d8cff56c2cf0fa85985299610ff0"
+    }
+  },
+  "attribution": "Copyright Eugene F. Fama and Kenneth R. French. Raw data not redistributed.",
+  "revision_warning": "Provider reconstructs historical portfolios; this is not a point-in-time vintage archive."
+}

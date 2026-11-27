@@ -32,6 +32,12 @@ Output: aggregate `evaluation.json`, readable `RESULTS.md`, and a complete local
 
 See [scope and fixed evaluation plan](PROJECT_SCOPE.md), [method conventions](docs/METHOD.md), and [portfolio notes](docs/PORTFOLIO.md).
 
+## Historical evidence
+
+All three prespecified models underestimated exception frequency in the fixed 2019–2025 evaluation. At 99% confidence there were 17.6 expected exceptions: historical simulation had 29, sample Gaussian 39, and EWMA Gaussian 45. These findings are published without retuning. [Results and limits](docs/RESULTS.md).
+
+![Risk evidence](docs/assets/risk-evidence.png)
+
 ## Validation
 
 Sixteen tests compare covariance to NumPy's independent estimators, Euler attribution to finite differences, Gaussian tails to a seeded simulation, empirical ES to quantile integration, and coverage likelihoods to hand-calculated references. They also check future-outcome perturbations, ties, singular matrices, malformed inputs and the complete offline CLI workflow.

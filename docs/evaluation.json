@@ -1,0 +1,2347 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-11-27T14:50:32.859584+00:00",
+  "code_sha256": "f6ebe64c953300e4afe0c092033ec69db9ec64d93e89b111c96456096238f0dd",
+  "environment": {
+    "python": "3.14.2",
+    "numpy": "2.5.5",
+    "platform": "macOS-15.7.3-arm64-arm-64bit-Mach-O"
+  },
+  "provenance": {
+    "path_name": "industry-returns.csv",
+    "bytes_sha256": "32b03de0634170e12c049086b4e6e47d3ae703a348ec6e5e44431ebaafd405ec",
+    "source_kind": "user_supplied_unverified",
+    "units": "fractional daily arithmetic returns",
+    "ignored_columns": [
+      "RF"
+    ],
+    "source_label": "Current-vintage Kenneth French ten-industry research portfolios; normalized by walk-forward-lab",
+    "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/det_10_ind_port.html",
+    "authenticity": "User-provided source labels are assertions, not verified provenance"
+  },
+  "assets": [
+    "NoDur",
+    "Durbl",
+    "Manuf",
+    "Enrgy",
+    "HiTec",
+    "Telcm",
+    "Shops",
+    "Hlth",
+    "Utils",
+    "Other"
+  ],
+  "weights": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+  ],
+  "policy": {
+    "window": 252,
+    "confidence": 0.99,
+    "ewma_decay": 0.94,
+    "fixed_diagonal_shrinkage": 0.2,
+    "gaussian_mean_return": 0.0,
+    "exceedance": "strict loss > VaR",
+    "forecast_timing": "trailing observations [t-window,t), scored only after the forecast on t",
+    "exposure_convention": "fixed exposures reset daily, no transaction costs or compounding; this is forecast evaluation, not an executable portfolio",
+    "units": "fractional one-day arithmetic loss"
+  },
+  "evaluation": {
+    "first_date": "2019-01-02",
+    "last_date": "2025-12-31",
+    "observations": 1760,
+    "models": {
+      "historical": {
+        "observations": 1760,
+        "exceptions": 29,
+        "expected_exceptions": 17.600000000000016,
+        "exception_rate": 0.016477272727272726,
+        "confidence": 0.99,
+        "kupiec_lr": 6.239771798048139,
+        "kupiec_asymptotic_p": 0.012491257001980553,
+        "transition_counts": [
+          [
+            1705,
+            25
+          ],
+          [
+            25,
+            4
+          ]
+        ],
+        "christoffersen_independence_lr": 10.865092577725932,
+        "independence_asymptotic_p": 0.000979938524742864,
+        "conditional_coverage_lr": 17.10486437577407,
+        "conditional_coverage_asymptotic_p": 0.00019307493350921196,
+        "undefined_reason": null,
+        "limits": "Asymptotic chi-square diagnostics may be unreliable for sparse hits; non-rejection does not validate a model. Ties are not exceptions (strict loss > VaR). No ES backtest is performed.",
+        "mean_var": 0.03555023295454546,
+        "mean_expected_shortfall": 0.0418037886002886,
+        "mean_quantile_loss": 0.0005673583522727275
+      },
+      "sample_gaussian": {
+        "observations": 1760,
+        "exceptions": 39,
+        "expected_exceptions": 17.600000000000016,
+        "exception_rate": 0.02215909090909091,
+        "confidence": 0.99,
+        "kupiec_lr": 19.525609599719132,
+        "kupiec_asymptotic_p": 9.925999174382993e-06,
+        "transition_counts": [
+          [
+            1685,
+            35
+          ],
+          [
+            35,
+            4
+          ]
+        ],
+        "christoffersen_independence_lr": 6.51888660276785,
+        "independence_asymptotic_p": 0.010673480301715837,
+        "conditional_coverage_lr": 26.044496202486982,
+        "conditional_coverage_asymptotic_p": 2.2105966505590366e-06,
+        "undefined_reason": null,
+        "limits": "Asymptotic chi-square diagnostics may be unreliable for sparse hits; non-rejection does not validate a model. Ties are not exceptions (strict loss > VaR). No ES backtest is performed.",
+        "mean_var": 0.026811034450212747,
+        "mean_expected_shortfall": 0.030716450912720985,
+        "mean_quantile_loss": 0.0006051631186582148
+      },
+      "ewma_gaussian": {
+        "observations": 1760,
+        "exceptions": 45,
+        "expected_exceptions": 17.600000000000016,
+        "exception_rate": 0.02556818181818182,
+        "confidence": 0.99,
+        "kupiec_lr": 30.12187635057012,
+        "kupiec_asymptotic_p": 4.0572845952274815e-08,
+        "transition_counts": [
+          [
+            1673,
+            41
+          ],
+          [
+            41,
+            4
+          ]
+        ],
+        "christoffersen_independence_lr": 4.649509333087451,
+        "independence_asymptotic_p": 0.03106242515631409,
+        "conditional_coverage_lr": 34.77138568365757,
+        "conditional_coverage_asymptotic_p": 2.815072179022724e-08,
+        "undefined_reason": null,
+        "limits": "Asymptotic chi-square diagnostics may be unreliable for sparse hits; non-rejection does not validate a model. Ties are not exceptions (strict loss > VaR). No ES backtest is performed.",
+        "mean_var": 0.024471063391832082,
+        "mean_expected_shortfall": 0.028035629093428327,
+        "mean_quantile_loss": 0.00043892271596515436
+      }
+    }
+  },
+  "latest_snapshot": {
+    "asof_date": "2025-12-31",
+    "forecast_horizon": "next observation, not a known calendar session",
+    "estimators": {
+      "sample": {
+        "volatility": 0.010720140229738023,
+        "components": [
+          0.00045309043495129234,
+          0.00253281118366282,
+          0.0010784657098515495,
+          0.0010689127996204527,
+          0.0013886760183644067,
+          0.0007008539308146207,
+          0.001004659385823115,
+          0.0007858907742889186,
+          0.000634041485048338,
+          0.0010727385073125084
+        ],
+        "component_sum": 0.010720140229738022,
+        "minimum_eigenvalue": 1.4483936661088875e-05,
+        "condition_number": 108.43190482493313,
+        "gross_exposure": 1.0,
+        "net_exposure": 1.0,
+        "var": 0.02493877543287074,
+        "expected_shortfall": 0.028571470184398932,
+        "confidence": 0.99,
+        "mean_return": 0.0,
+        "method": "Gaussian loss, arithmetic returns",
+        "covariance": [
+          [
+            7.693205780054384e-05,
+            5.2445976728008616e-05,
+            4.9338659963321284e-05,
+            4.2411896540820876e-05,
+            1.9096707772086268e-05,
+            5.930109403655217e-05,
+            3.796817080882819e-05,
+            5.4937125782583973e-05,
+            4.116152690824003e-05,
+            5.2126083602099516e-05
+          ],
+          [
+            5.2445976728008616e-05,
+            0.0010365218054765072,
+            0.0002368344343261873,
+            0.00019518048061721376,
+            0.0003799963466767851,
+            9.748554606968947e-05,
+            0.00023670730063871494,
+            0.00014193120091064314,
+            0.00010912932302535881,
+            0.00022897669196230943
+          ],
+          [
+            4.9338659963321284e-05,
+            0.0002368344343261873,
+            0.00014014179029912097,
+            0.00011485220957440082,
+            0.00015451266679314494,
+            7.275257952317711e-05,
+            0.00011128823341554421,
+            8.803391576550938e-05,
+            6.631873237209894e-05,
+            0.00012205714222475183
+          ],
+          [
+            4.2411896540820876e-05,
+            0.00019518048061721376,
+            0.00011485220957440082,
+            0.0002511236020995384,
+            0.00012899965977360378,
+            6.837891797887816e-05,
+            9.267332068551193e-05,
+            7.368623221400119e-05,
+            7.039339846961363e-05,
+            0.00010818979257572886
+          ],
+          [
+            1.9096707772086268e-05,
+            0.0003799963466767851,
+            0.00015451266679314494,
+            0.00012899965977360378,
+            0.00028666314488079404,
+            6.86695516347309e-05,
+            0.00015416102226016546,
+            7.910499146272046e-05,
+            7.158478814899135e-05,
+            0.00014589128565104675
+          ],
+          [
+            5.930109403655217e-05,
+            9.748554606968947e-05,
+            7.275257952317711e-05,
+            6.837891797887816e-05,
+            6.86695516347309e-05,
+            0.00011591593562258897,
+            6.767574242711683e-05,
+            6.460112122936827e-05,
+            5.24814035919813e-05,
+            8.406334977550111e-05
+          ],
+          [
+            3.796817080882819e-05,
+            0.00023670730063871494,
+            0.00011128823341554421,
+            9.267332068551193e-05,
+            0.00015416102226016546,
+            6.767574242711683e-05,
+            0.00014434597024600007,
+            6.844200341491174e-05,
+            4.8535061500031584e-05,
+            0.00011521212451780183
+          ],
+          [
+            5.4937125782583973e-05,
+            0.00014193120091064314,
+            8.803391576550938e-05,
+            7.368623221400119e-05,
+            7.910499146272046e-05,
+            6.460112122936827e-05,
+            6.844200341491174e-05,
+            0.00013131170176437098,
+            5.370228799089354e-05,
+            8.673535002845747e-05
+          ],
+          [
+            4.116152690824003e-05,
+            0.00010912932302535881,
+            6.631873237209894e-05,
+            7.039339846961363e-05,
+            7.158478814899135e-05,
+            5.24814035919813e-05,
+            4.8535061500031584e-05,
+            5.370228799089354e-05,
+            9.832596265730731e-05,
+            6.806887845443621e-05
+          ],
+          [
+            5.2126083602099516e-05,
+            0.00022897669196230943,
+            0.00012205714222475183,
+            0.00010818979257572886,
+            0.00014589128565104675,
+            8.406334977550111e-05,
+            0.00011521212451780183,
+            8.673535002845747e-05,
+            6.806887845443621e-05,
+            0.0001386700240308606
+          ]
+        ]
+      },
+      "diagonal_shrinkage": {
+        "volatility": 0.009837531663275771,
+        "components": [
+          0.00041063334314093844,
+          0.0024187689836091494,
+          0.00096867047759856,
+          0.0009829054298783112,
+          0.0012688922422271055,
+          0.000634552855333144,
+          0.0009051827068624493,
+          0.0007118158383344586,
+          0.0005727313540752661,
+          0.0009633784322163862
+        ],
+        "component_sum": 0.00983753166327577,
+        "minimum_eigenvalue": 3.813417370433505e-05,
+        "condition_number": 36.691134766177775,
+        "gross_exposure": 1.0,
+        "net_exposure": 1.0,
+        "var": 0.022885520870671045,
+        "expected_shortfall": 0.02621912928206471,
+        "confidence": 0.99,
+        "mean_return": 0.0,
+        "method": "Gaussian loss, arithmetic returns",
+        "covariance": [
+          [
+            7.693205780054384e-05,
+            4.1956781382406894e-05,
+            3.947092797065703e-05,
+            3.39295172326567e-05,
+            1.5277366217669016e-05,
+            4.744087522924174e-05,
+            3.0374536647062553e-05,
+            4.394970062606718e-05,
+            3.292922152659202e-05,
+            4.1700866881679616e-05
+          ],
+          [
+            4.1956781382406894e-05,
+            0.0010365218054765072,
+            0.00018946754746094986,
+            0.000156144384493771,
+            0.0003039970773414281,
+            7.798843685575158e-05,
+            0.00018936584051097195,
+            0.00011354496072851452,
+            8.730345842028706e-05,
+            0.00018318135356984756
+          ],
+          [
+            3.947092797065703e-05,
+            0.00018946754746094986,
+            0.00014014179029912097,
+            9.188176765952066e-05,
+            0.00012361013343451595,
+            5.820206361854169e-05,
+            8.903058673243538e-05,
+            7.04271326124075e-05,
+            5.305498589767916e-05,
+            9.764571377980148e-05
+          ],
+          [
+            3.39295172326567e-05,
+            0.000156144384493771,
+            9.188176765952066e-05,
+            0.0002511236020995384,
+            0.00010319972781888303,
+            5.4703134383102534e-05,
+            7.413865654840955e-05,
+            5.8948985771200954e-05,
+            5.631471877569091e-05,
+            8.65518340605831e-05
+          ],
+          [
+            1.5277366217669016e-05,
+            0.0003039970773414281,
+            0.00012361013343451595,
+            0.00010319972781888303,
+            0.00028666314488079404,
+            5.4935641307784724e-05,
+            0.00012332881780813238,
+            6.328399317017637e-05,
+            5.726783051919308e-05,
+            0.0001167130285208374
+          ],
+          [
+            4.744087522924174e-05,
+            7.798843685575158e-05,
+            5.820206361854169e-05,
+            5.4703134383102534e-05,
+            5.4935641307784724e-05,
+            0.00011591593562258898,
+            5.414059394169347e-05,
+            5.168089698349462e-05,
+            4.1985122873585044e-05,
+            6.72506798204009e-05
+          ],
+          [
+            3.0374536647062553e-05,
+            0.00018936584051097195,
+            8.903058673243538e-05,
+            7.413865654840955e-05,
+            0.00012332881780813238,
+            5.414059394169347e-05,
+            0.00014434597024600007,
+            5.475360273192939e-05,
+            3.882804920002527e-05,
+            9.216969961424146e-05
+          ],
+          [
+            4.394970062606718e-05,
+            0.00011354496072851452,
+            7.04271326124075e-05,
+            5.8948985771200954e-05,
+            6.328399317017637e-05,
+            5.168089698349462e-05,
+            5.475360273192939e-05,
+            0.00013131170176437098,
+            4.296183039271483e-05,
+            6.938828002276598e-05
+          ],
+          [
+            3.292922152659202e-05,
+            8.730345842028706e-05,
+            5.305498589767916e-05,
+            5.631471877569091e-05,
+            5.726783051919308e-05,
+            4.1985122873585044e-05,
+            3.882804920002527e-05,
+            4.296183039271483e-05,
+            9.832596265730731e-05,
+            5.445510276354897e-05
+          ],
+          [
+            4.1700866881679616e-05,
+            0.00018318135356984756,
+            9.764571377980148e-05,
+            8.65518340605831e-05,
+            0.0001167130285208374,
+            6.72506798204009e-05,
+            9.216969961424146e-05,
+            6.938828002276598e-05,
+            5.445510276354897e-05,
+            0.0001386700240308606
+          ]
+        ]
+      },
+      "ewma": {
+        "volatility": 0.005616409295312664,
+        "components": [
+          0.00026363390416202963,
+          0.0014280317725542356,
+          0.0007331344166590229,
+          0.0002863026371014231,
+          0.0006237678805831894,
+          0.00031003146305483677,
+          0.0004839660600170963,
+          0.0005282907286842462,
+          0.0003660204080641291,
+          0.0005932300244324562
+        ],
+        "component_sum": 0.005616409295312665,
+        "minimum_eigenvalue": 5.902268616711079e-06,
+        "condition_number": 92.44803339030912,
+        "gross_exposure": 1.0,
+        "net_exposure": 1.0,
+        "var": 0.013065721823893832,
+        "expected_shortfall": 0.014968933921149678,
+        "confidence": 0.99,
+        "mean_return": 0.0,
+        "method": "Gaussian loss, arithmetic returns",
+        "covariance": [
+          [
+            3.7376135038822995e-05,
+            9.006993348922229e-06,
+            1.2880416503575568e-05,
+            1.6016970142532542e-05,
+            -1.7959719315423057e-05,
+            1.9090062042902213e-05,
+            1.159767844041077e-05,
+            2.6408345206488376e-05,
+            1.3306609997221525e-05,
+            2.0344099584065942e-05
+          ],
+          [
+            9.006993348922229e-06,
+            0.00044695597811972917,
+            9.03814054161051e-05,
+            -5.5179266019326204e-05,
+            0.00011028703733862465,
+            1.0784658541507784e-05,
+            4.776201132999797e-05,
+            4.9560150423803384e-05,
+            3.8069564295124765e-05,
+            5.4412559343054004e-05
+          ],
+          [
+            1.2880416503575568e-05,
+            9.03814054161051e-05,
+            7.068205227812554e-05,
+            1.031712467864427e-05,
+            5.810184540988411e-05,
+            1.9964303945058413e-05,
+            3.4728123814011713e-05,
+            4.3703274239375286e-05,
+            2.0634952942651512e-05,
+            5.036479601630484e-05
+          ],
+          [
+            1.6016970142532542e-05,
+            -5.5179266019326204e-05,
+            1.031712467864427e-05,
+            0.0001303679491246824,
+            -6.577226608146752e-06,
+            1.0439013891790178e-05,
+            1.116909225025545e-05,
+            1.1799892497813454e-05,
+            1.3886787805321882e-05,
+            1.855894146532888e-05
+          ],
+          [
+            -1.7959719315423057e-05,
+            0.00011028703733862465,
+            5.810184540988411e-05,
+            -6.577226608146752e-06,
+            0.00012061828317175562,
+            3.8841885557974156e-06,
+            3.248289412811136e-05,
+            1.2403662236404948e-05,
+            1.0940265473355936e-05,
+            2.6152341872126138e-05
+          ],
+          [
+            1.9090062042902213e-05,
+            1.0784658541507784e-05,
+            1.9964303945058413e-05,
+            1.0439013891790178e-05,
+            3.8841885557974156e-06,
+            4.059707515041116e-05,
+            1.850128093832752e-05,
+            1.2123616062484507e-05,
+            1.530298268907786e-05,
+            2.3439177276699963e-05
+          ],
+          [
+            1.159767844041077e-05,
+            4.776201132999797e-05,
+            3.4728123814011713e-05,
+            1.116909225025545e-05,
+            3.248289412811136e-05,
+            1.850128093832752e-05,
+            5.192323119139781e-05,
+            1.8483918378185137e-05,
+            1.4837783132185343e-05,
+            3.0329134206703538e-05
+          ],
+          [
+            2.6408345206488376e-05,
+            4.9560150423803384e-05,
+            4.3703274239375286e-05,
+            1.1799892497813454e-05,
+            1.2403662236404948e-05,
+            1.2123616062484507e-05,
+            1.8483918378185137e-05,
+            6.664296854755301e-05,
+            1.6569485986259316e-05,
+            3.901438234260265e-05
+          ],
+          [
+            1.3306609997221525e-05,
+            3.8069564295124765e-05,
+            2.0634952942651512e-05,
+            1.3886787805321882e-05,
+            1.0940265473355936e-05,
+            1.530298268907786e-05,
+            1.4837783132185343e-05,
+            1.6569485986259316e-05,
+            4.360856090096446e-05,
+            1.8415048990388307e-05
+          ],
+          [
+            2.0344099584065942e-05,
+            5.4412559343054004e-05,
+            5.036479601630484e-05,
+            1.855894146532888e-05,
+            2.6152341872126138e-05,
+            2.3439177276699963e-05,
+            3.0329134206703538e-05,
+            3.901438234260265e-05,
+            1.8415048990388307e-05,
+            5.215178125082631e-05
+          ]
+        ]
+      },
+      "historical": {
+        "var": 0.0327,
+        "expected_shortfall": 0.04718015873015872,
+        "components": [
+          0.0015703174603174594,
+          0.00695047619047619,
+          0.004974761904761903,
+          0.00795095238095238,
+          0.005939047619047619,
+          0.003727936507936506,
+          0.003929523809523808,
+          0.003737619047619048,
+          0.0032758730158730137,
+          0.005123650793650793
+        ],
+        "component_sum": 0.04718015873015872,
+        "confidence": 0.99,
+        "observations": 252,
+        "effective_tail_observations": 2.5200000000000022,
+        "var_quantile": "left inverse empirical CDF",
+        "es_convention": "integral of empirical quantile; fractional boundary mass shared across ties",
+        "gross_exposure": 1.0,
+        "net_exposure": 1.0
+      }
+    }
+  },
+  "hypothetical_stress": [
+    {
+      "name": "uniform_minus_10_percent",
+      "return_fraction": -0.10000000000000003,
+      "loss_fraction": 0.10000000000000003,
+      "return_components": [
+        -0.010000000000000002,
+        -0.010000000000000002,
+        -0.010000000000000002,
+        -0.010000000000000002,
+        -0.010000000000000002,
+        -0.010000000000000002,
+        -0.010000000000000002,
+        -0.010000000000000002,
+        -0.010000000000000002,
+        -0.010000000000000002
+      ],
+      "hypothetical": true
+    },
+    {
+      "name": "largest_exposure_minus_25_percent",
+      "return_fraction": -0.025,
+      "loss_fraction": 0.025,
+      "return_components": [
+        -0.025,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hypothetical": true
+    }
+  ],
+  "month_end_forecasts": [
+    {
+      "date": "2019-01-31",
+      "models": {
+        "historical": {
+          "var": 0.029330000000000002,
+          "expected_shortfall": 0.03444904761904761,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.023530128350486543,
+          "expected_shortfall": 0.026957633200982635,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.02852220109417055,
+          "expected_shortfall": 0.032676873824422484,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2019-02-28",
+      "models": {
+        "historical": {
+          "var": 0.028210000000000002,
+          "expected_shortfall": 0.02909888888888889,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.02181286346910427,
+          "expected_shortfall": 0.024990223755029694,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.01850929320925935,
+          "expected_shortfall": 0.0212054405191689,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2019-03-29",
+      "models": {
+        "historical": {
+          "var": 0.028210000000000002,
+          "expected_shortfall": 0.02909888888888889,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.021019573717374087,
+          "expected_shortfall": 0.024081379832433806,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.017340853952385032,
+          "expected_shortfall": 0.01986680111885321,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2019-04-30",
+      "models": {
+        "historical": {
+          "var": 0.028210000000000002,
+          "expected_shortfall": 0.02909888888888889,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.020087167526177566,
+          "expected_shortfall": 0.0230131551409998,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.012342681447391228,
+          "expected_shortfall": 0.014140572215300564,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2019-05-31",
+      "models": {
+        "historical": {
+          "var": 0.028210000000000002,
+          "expected_shortfall": 0.02909888888888889,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.020585355646533198,
+          "expected_shortfall": 0.02358391159475099,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.0171797596656157,
+          "expected_shortfall": 0.019682241110135203,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2019-06-28",
+      "models": {
+        "historical": {
+          "var": 0.028210000000000002,
+          "expected_shortfall": 0.02909888888888889,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.020822884502022115,
+          "expected_shortfall": 0.023856039976948577,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.015927216751367525,
+          "expected_shortfall": 0.01824724713356839,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2019-07-31",
+      "models": {
+        "historical": {
+          "var": 0.028210000000000002,
+          "expected_shortfall": 0.02909888888888889,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.020828628354937075,
+          "expected_shortfall": 0.023862620505441048,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.012272130922911299,
+          "expected_shortfall": 0.014059744982540165,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2019-08-30",
+      "models": {
+        "historical": {
+          "var": 0.028360000000000003,
+          "expected_shortfall": 0.029129841269841267,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.02257201769674722,
+          "expected_shortfall": 0.025859959818808995,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.027712033929204207,
+          "expected_shortfall": 0.031748694048293426,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2019-09-30",
+      "models": {
+        "historical": {
+          "var": 0.028360000000000003,
+          "expected_shortfall": 0.029129841269841267,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.022715713609875655,
+          "expected_shortfall": 0.02602458712814182,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.01784373279518774,
+          "expected_shortfall": 0.020442931566884943,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2019-10-31",
+      "models": {
+        "historical": {
+          "var": 0.028360000000000003,
+          "expected_shortfall": 0.029129841269841267,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.021748154975386753,
+          "expected_shortfall": 0.02491608952963824,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.015306353696761983,
+          "expected_shortfall": 0.017535946360160082,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2019-11-29",
+      "models": {
+        "historical": {
+          "var": 0.028360000000000003,
+          "expected_shortfall": 0.029129841269841267,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.020818098062995807,
+          "expected_shortfall": 0.02385055632357924,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.010437368594022613,
+          "expected_shortfall": 0.011957722879794639,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2019-12-31",
+      "models": {
+        "historical": {
+          "var": 0.025890000000000003,
+          "expected_shortfall": 0.027211428571428577,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.01738141963978979,
+          "expected_shortfall": 0.019913275787640156,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.01025390978605111,
+          "expected_shortfall": 0.011747540632629675,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2020-01-31",
+      "models": {
+        "historical": {
+          "var": 0.025890000000000003,
+          "expected_shortfall": 0.027211428571428577,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.01627720670363623,
+          "expected_shortfall": 0.018648218204221058,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.013315393127315498,
+          "expected_shortfall": 0.015254973475129134,
+          "exception": true
+        }
+      }
+    },
+    {
+      "date": "2020-02-28",
+      "models": {
+        "historical": {
+          "var": 0.03014,
+          "expected_shortfall": 0.03654079365079365,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.01890796245867529,
+          "expected_shortfall": 0.02166218173341917,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.03509764314780161,
+          "expected_shortfall": 0.04021012448824374,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2020-03-31",
+      "models": {
+        "historical": {
+          "var": 0.08531,
+          "expected_shortfall": 0.10232587301587302,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.04342297798571075,
+          "expected_shortfall": 0.04974816522872598,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.11816561236033125,
+          "expected_shortfall": 0.13537814955919875,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2020-04-30",
+      "models": {
+        "historical": {
+          "var": 0.08531,
+          "expected_shortfall": 0.10232587301587302,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.04684831919578363,
+          "expected_shortfall": 0.05367245712182334,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.07793665634952807,
+          "expected_shortfall": 0.08928926198305961,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2020-05-29",
+      "models": {
+        "historical": {
+          "var": 0.08531,
+          "expected_shortfall": 0.10232587301587302,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.04786882469421498,
+          "expected_shortfall": 0.05484161406378831,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.05332983958955235,
+          "expected_shortfall": 0.06109810507228565,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2020-06-30",
+      "models": {
+        "historical": {
+          "var": 0.08531,
+          "expected_shortfall": 0.10232587301587302,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.049405146681761866,
+          "expected_shortfall": 0.056601723656137276,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.04727032431037287,
+          "expected_shortfall": 0.05415593340884496,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2020-07-31",
+      "models": {
+        "historical": {
+          "var": 0.08531,
+          "expected_shortfall": 0.10232587301587302,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.04979603172633983,
+          "expected_shortfall": 0.05704954678308866,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.030772214030209303,
+          "expected_shortfall": 0.03525463381466685,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2020-08-31",
+      "models": {
+        "historical": {
+          "var": 0.08531,
+          "expected_shortfall": 0.10232587301587302,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.049086054907376046,
+          "expected_shortfall": 0.05623615153161609,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.01913904574886578,
+          "expected_shortfall": 0.021926925660143336,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2020-09-30",
+      "models": {
+        "historical": {
+          "var": 0.08531,
+          "expected_shortfall": 0.10232587301587302,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.05001367993399046,
+          "expected_shortfall": 0.05729889861242435,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.03118890909062226,
+          "expected_shortfall": 0.035732026561019696,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2020-10-30",
+      "models": {
+        "historical": {
+          "var": 0.08531,
+          "expected_shortfall": 0.10232587301587302,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.050425410195534766,
+          "expected_shortfall": 0.057770603364864705,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.030931371132343937,
+          "expected_shortfall": 0.03543697445968029,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2020-11-30",
+      "models": {
+        "historical": {
+          "var": 0.08531,
+          "expected_shortfall": 0.10232587301587302,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.05104776196647472,
+          "expected_shortfall": 0.05848360970775761,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.028259876048694146,
+          "expected_shortfall": 0.03237633732712634,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2020-12-31",
+      "models": {
+        "historical": {
+          "var": 0.08531,
+          "expected_shortfall": 0.10232587301587302,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.05115600737080917,
+          "expected_shortfall": 0.058607622626951045,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.01918837396573775,
+          "expected_shortfall": 0.02198343924804587,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2021-01-29",
+      "models": {
+        "historical": {
+          "var": 0.08531,
+          "expected_shortfall": 0.10232587301587302,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.051389449420801855,
+          "expected_shortfall": 0.05887506890109167,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.02212815609910911,
+          "expected_shortfall": 0.02535144333462743,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2021-02-26",
+      "models": {
+        "historical": {
+          "var": 0.08531,
+          "expected_shortfall": 0.10232587301587302,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.051189574017067654,
+          "expected_shortfall": 0.05864607874262305,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.024392887435174093,
+          "expected_shortfall": 0.02794606567357225,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2021-03-31",
+      "models": {
+        "historical": {
+          "var": 0.03307,
+          "expected_shortfall": 0.048308095238095226,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.03276511503696319,
+          "expected_shortfall": 0.037537829789874064,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.023621828275796675,
+          "expected_shortfall": 0.02706269055189236,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2021-04-30",
+      "models": {
+        "historical": {
+          "var": 0.03305,
+          "expected_shortfall": 0.043776190476190475,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.027944773028954862,
+          "expected_shortfall": 0.03201533497728247,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.016806515260773452,
+          "expected_shortfall": 0.01925462823823821,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2021-05-28",
+      "models": {
+        "historical": {
+          "var": 0.0323,
+          "expected_shortfall": 0.04362142857142856,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.026163538281410523,
+          "expected_shortfall": 0.02997463752532181,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.019087133970864513,
+          "expected_shortfall": 0.021867452177919855,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2021-06-30",
+      "models": {
+        "historical": {
+          "var": 0.0293,
+          "expected_shortfall": 0.03198650793650794,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.022941089982301176,
+          "expected_shortfall": 0.026282792841664397,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.015756249131474796,
+          "expected_shortfall": 0.018051375597397282,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2021-07-30",
+      "models": {
+        "historical": {
+          "var": 0.0293,
+          "expected_shortfall": 0.03198650793650794,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.022488744914370324,
+          "expected_shortfall": 0.02576455714656241,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.016986227863406853,
+          "expected_shortfall": 0.01946051859086287,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2021-08-31",
+      "models": {
+        "historical": {
+          "var": 0.0293,
+          "expected_shortfall": 0.03198650793650794,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.02253106332575639,
+          "expected_shortfall": 0.025813039849028,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.0156640613883076,
+          "expected_shortfall": 0.01794575937087652,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2021-09-30",
+      "models": {
+        "historical": {
+          "var": 0.02321,
+          "expected_shortfall": 0.027836984126984123,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.020775030895626344,
+          "expected_shortfall": 0.02380121579794937,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.018984155146055587,
+          "expected_shortfall": 0.021749472992030294,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2021-10-29",
+      "models": {
+        "historical": {
+          "var": 0.02059,
+          "expected_shortfall": 0.02338365079365079,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.019631469438869974,
+          "expected_shortfall": 0.02249107801056318,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.017202616932582276,
+          "expected_shortfall": 0.0197084278699218,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2021-11-30",
+      "models": {
+        "historical": {
+          "var": 0.0222,
+          "expected_shortfall": 0.023715873015873017,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.01842708633582017,
+          "expected_shortfall": 0.021111259020973747,
+          "exception": true
+        },
+        "ewma_gaussian": {
+          "var": 0.018091112054672107,
+          "expected_shortfall": 0.020726345207447268,
+          "exception": true
+        }
+      }
+    },
+    {
+      "date": "2021-12-31",
+      "models": {
+        "historical": {
+          "var": 0.0222,
+          "expected_shortfall": 0.023715873015873017,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.019413579833789208,
+          "expected_shortfall": 0.022241449620756592,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.022342701349513,
+          "expected_shortfall": 0.0255972402159386,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2022-01-31",
+      "models": {
+        "historical": {
+          "var": 0.02122,
+          "expected_shortfall": 0.02311285714285714,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.019392205949636702,
+          "expected_shortfall": 0.02221696232002958,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.023921666022895857,
+          "expected_shortfall": 0.02740620402048513,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2022-02-28",
+      "models": {
+        "historical": {
+          "var": 0.02011,
+          "expected_shortfall": 0.021379841269841268,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.02015238957331269,
+          "expected_shortfall": 0.02308787772632091,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.029641242676434955,
+          "expected_shortfall": 0.03395892006156965,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2022-03-31",
+      "models": {
+        "historical": {
+          "var": 0.02122,
+          "expected_shortfall": 0.022140634920634922,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.020268267923961872,
+          "expected_shortfall": 0.023220635441289803,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.02571817405830405,
+          "expected_shortfall": 0.029464399536454366,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2022-04-29",
+      "models": {
+        "historical": {
+          "var": 0.022560000000000004,
+          "expected_shortfall": 0.026044126984126982,
+          "exception": true
+        },
+        "sample_gaussian": {
+          "var": 0.021509539813141916,
+          "expected_shortfall": 0.024642716604332614,
+          "exception": true
+        },
+        "ewma_gaussian": {
+          "var": 0.030208768035947957,
+          "expected_shortfall": 0.03460911373013461,
+          "exception": true
+        }
+      }
+    },
+    {
+      "date": "2022-05-31",
+      "models": {
+        "historical": {
+          "var": 0.031920000000000004,
+          "expected_shortfall": 0.03550730158730158,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.024761242951354064,
+          "expected_shortfall": 0.028368077519186897,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.042065149736678756,
+          "expected_shortfall": 0.048192549579626466,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2022-06-30",
+      "models": {
+        "historical": {
+          "var": 0.03627,
+          "expected_shortfall": 0.03934142857142857,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.02729929277780288,
+          "expected_shortfall": 0.03127583115521031,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.042428724087486866,
+          "expected_shortfall": 0.04860908381371057,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2022-07-29",
+      "models": {
+        "historical": {
+          "var": 0.03627,
+          "expected_shortfall": 0.03934142857142857,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.02791483576306432,
+          "expected_shortfall": 0.03198103691392741,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.03269641075584509,
+          "expected_shortfall": 0.037459117732628514,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2022-08-31",
+      "models": {
+        "historical": {
+          "var": 0.03627,
+          "expected_shortfall": 0.03934142857142857,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.028640292478584576,
+          "expected_shortfall": 0.03281216693365722,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.029362161737691555,
+          "expected_shortfall": 0.03363918693185746,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2022-09-30",
+      "models": {
+        "historical": {
+          "var": 0.03817,
+          "expected_shortfall": 0.03973349206349206,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.03002300500705017,
+          "expected_shortfall": 0.034396291618808285,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.035070860432975234,
+          "expected_shortfall": 0.04017944048211927,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2022-10-31",
+      "models": {
+        "historical": {
+          "var": 0.03817,
+          "expected_shortfall": 0.03973349206349206,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.031735815240807826,
+          "expected_shortfall": 0.03635859753302882,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.037407654371540255,
+          "expected_shortfall": 0.04285662238796352,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2022-11-30",
+      "models": {
+        "historical": {
+          "var": 0.03817,
+          "expected_shortfall": 0.03973349206349206,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.032945940213138326,
+          "expected_shortfall": 0.03774499477853133,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.033922620127057025,
+          "expected_shortfall": 0.03886394230325417,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2022-12-30",
+      "models": {
+        "historical": {
+          "var": 0.03817,
+          "expected_shortfall": 0.03973349206349206,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.03311123703996544,
+          "expected_shortfall": 0.0379343694882872,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.030270338089209283,
+          "expected_shortfall": 0.03467965235564744,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2023-01-31",
+      "models": {
+        "historical": {
+          "var": 0.03817,
+          "expected_shortfall": 0.03973349206349206,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.03328667691407714,
+          "expected_shortfall": 0.03813536472744117,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.026388175770343015,
+          "expected_shortfall": 0.030231996726242046,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2023-02-28",
+      "models": {
+        "historical": {
+          "var": 0.03817,
+          "expected_shortfall": 0.03973349206349206,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.03289144283083932,
+          "expected_shortfall": 0.0376825590612013,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.02306721288350742,
+          "expected_shortfall": 0.02642728737472934,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2023-03-31",
+      "models": {
+        "historical": {
+          "var": 0.03817,
+          "expected_shortfall": 0.03973349206349206,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.032617867440448776,
+          "expected_shortfall": 0.03736913344289984,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.024987162654721916,
+          "expected_shortfall": 0.028626905707692694,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2023-04-28",
+      "models": {
+        "historical": {
+          "var": 0.03817,
+          "expected_shortfall": 0.03973349206349206,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.032130817116189786,
+          "expected_shortfall": 0.03681113716696699,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.022473107540292483,
+          "expected_shortfall": 0.025746641961896265,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2023-05-31",
+      "models": {
+        "historical": {
+          "var": 0.03627,
+          "expected_shortfall": 0.03927,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.029757629696564692,
+          "expected_shortfall": 0.0340922605411148,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.018918221901060406,
+          "expected_shortfall": 0.021673935612554252,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2023-06-30",
+      "models": {
+        "historical": {
+          "var": 0.026430000000000002,
+          "expected_shortfall": 0.031549047619047615,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.027339483153624996,
+          "expected_shortfall": 0.031321875842833094,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.016243843725628114,
+          "expected_shortfall": 0.018609995424037337,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2023-07-31",
+      "models": {
+        "historical": {
+          "var": 0.026430000000000002,
+          "expected_shortfall": 0.031549047619047615,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.026626064011288003,
+          "expected_shortfall": 0.030504536843605635,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.014496641582095513,
+          "expected_shortfall": 0.016608287919014378,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2023-08-31",
+      "models": {
+        "historical": {
+          "var": 0.026250000000000002,
+          "expected_shortfall": 0.031051587301587302,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.025974136716886892,
+          "expected_shortfall": 0.029757646872824374,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.017130862359071228,
+          "expected_shortfall": 0.019626221200906162,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2023-09-29",
+      "models": {
+        "historical": {
+          "var": 0.02554,
+          "expected_shortfall": 0.026174920634920638,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.02457409632525266,
+          "expected_shortfall": 0.02815367026963448,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.016739897355280326,
+          "expected_shortfall": 0.019178306467521465,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2023-10-31",
+      "models": {
+        "historical": {
+          "var": 0.02205,
+          "expected_shortfall": 0.02469285714285714,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.02230047985978544,
+          "expected_shortfall": 0.025548868553178367,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.01984923987871798,
+          "expected_shortfall": 0.02274056987699058,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2023-11-30",
+      "models": {
+        "historical": {
+          "var": 0.01937,
+          "expected_shortfall": 0.021187460317460317,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.02062514046867661,
+          "expected_shortfall": 0.02362949165391316,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.018849837266417993,
+          "expected_shortfall": 0.02159558976293481,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2023-12-29",
+      "models": {
+        "historical": {
+          "var": 0.01862,
+          "expected_shortfall": 0.019969206349206348,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.01968588957795757,
+          "expected_shortfall": 0.022553425233086486,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.017824897918182852,
+          "expected_shortfall": 0.020421353116562853,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2024-01-31",
+      "models": {
+        "historical": {
+          "var": 0.01862,
+          "expected_shortfall": 0.019969206349206348,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.018644897907376647,
+          "expected_shortfall": 0.021360798010540187,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.013618200799992918,
+          "expected_shortfall": 0.015601889482083776,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2024-02-29",
+      "models": {
+        "historical": {
+          "var": 0.017320000000000002,
+          "expected_shortfall": 0.018649365079365078,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.018234547343763875,
+          "expected_shortfall": 0.02089067392906824,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.01535934281610577,
+          "expected_shortfall": 0.017596654114135565,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2024-03-28",
+      "models": {
+        "historical": {
+          "var": 0.01493,
+          "expected_shortfall": 0.016092698412698413,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.016974884783095008,
+          "expected_shortfall": 0.019447523226202662,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.013543492098368536,
+          "expected_shortfall": 0.015516298373301318,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2024-04-30",
+      "models": {
+        "historical": {
+          "var": 0.01493,
+          "expected_shortfall": 0.016092698412698413,
+          "exception": true
+        },
+        "sample_gaussian": {
+          "var": 0.01672455457105822,
+          "expected_shortfall": 0.019160728784000977,
+          "exception": true
+        },
+        "ewma_gaussian": {
+          "var": 0.016473069057456245,
+          "expected_shortfall": 0.01887261075378621,
+          "exception": true
+        }
+      }
+    },
+    {
+      "date": "2024-05-31",
+      "models": {
+        "historical": {
+          "var": 0.015470000000000001,
+          "expected_shortfall": 0.017061269841269842,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.016478130281352702,
+          "expected_shortfall": 0.018878409218431896,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.015663346505153542,
+          "expected_shortfall": 0.017944940354611003,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2024-06-28",
+      "models": {
+        "historical": {
+          "var": 0.015470000000000001,
+          "expected_shortfall": 0.017061269841269842,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.016088724319417536,
+          "expected_shortfall": 0.018432280623986427,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.011566951437259783,
+          "expected_shortfall": 0.013251845865633815,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2024-07-31",
+      "models": {
+        "historical": {
+          "var": 0.0167,
+          "expected_shortfall": 0.017315079365079367,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.01626284829194051,
+          "expected_shortfall": 0.01863176828137846,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.015758677896177752,
+          "expected_shortfall": 0.018054158146944763,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2024-08-30",
+      "models": {
+        "historical": {
+          "var": 0.01763,
+          "expected_shortfall": 0.02136015873015873,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.01727201123718843,
+          "expected_shortfall": 0.019787930462595554,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.021204045561867887,
+          "expected_shortfall": 0.02429272267959978,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2024-09-30",
+      "models": {
+        "historical": {
+          "var": 0.01763,
+          "expected_shortfall": 0.02136015873015873,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.017350881817141506,
+          "expected_shortfall": 0.01987828968771554,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.017374085755578184,
+          "expected_shortfall": 0.01990487361670551,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2024-10-31",
+      "models": {
+        "historical": {
+          "var": 0.01763,
+          "expected_shortfall": 0.02136015873015873,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.016636165012568756,
+          "expected_shortfall": 0.019059464002905698,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.014646037392091726,
+          "expected_shortfall": 0.01677944539795598,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2024-11-29",
+      "models": {
+        "historical": {
+          "var": 0.01763,
+          "expected_shortfall": 0.02136015873015873,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.016664063471735883,
+          "expected_shortfall": 0.0190914262777347,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.017296099950094575,
+          "expected_shortfall": 0.019815528046303345,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2024-12-31",
+      "models": {
+        "historical": {
+          "var": 0.01831,
+          "expected_shortfall": 0.026480634920634915,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.017048162954428597,
+          "expected_shortfall": 0.019531475427186255,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.02131872783246768,
+          "expected_shortfall": 0.024424110088093073,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2025-01-31",
+      "models": {
+        "historical": {
+          "var": 0.01831,
+          "expected_shortfall": 0.026480634920634915,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.017313256701384387,
+          "expected_shortfall": 0.01983518392753366,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.017454265743329308,
+          "expected_shortfall": 0.01999673298388186,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2025-02-28",
+      "models": {
+        "historical": {
+          "var": 0.01831,
+          "expected_shortfall": 0.026480634920634915,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.0171823823696884,
+          "expected_shortfall": 0.01968524584913762,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.016397305649925527,
+          "expected_shortfall": 0.018785811305867883,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2025-03-31",
+      "models": {
+        "historical": {
+          "var": 0.02227,
+          "expected_shortfall": 0.027297777777777775,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.018763983532971647,
+          "expected_shortfall": 0.021497230186620236,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.024474166832719114,
+          "expected_shortfall": 0.028039184595542353,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2025-04-30",
+      "models": {
+        "historical": {
+          "var": 0.0327,
+          "expected_shortfall": 0.04718015873015872,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.026069519686437437,
+          "expected_shortfall": 0.029866923756845746,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.05130718092460157,
+          "expected_shortfall": 0.0587808168038855,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2025-05-30",
+      "models": {
+        "historical": {
+          "var": 0.0327,
+          "expected_shortfall": 0.04718015873015872,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.026417505768908205,
+          "expected_shortfall": 0.03026559906496832,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.033147415680344926,
+          "expected_shortfall": 0.03797581807294994,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2025-06-30",
+      "models": {
+        "historical": {
+          "var": 0.0327,
+          "expected_shortfall": 0.04718015873015872,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.026588062826079718,
+          "expected_shortfall": 0.030461000233996522,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.02221598886080092,
+          "expected_shortfall": 0.02545207021338682,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2025-07-31",
+      "models": {
+        "historical": {
+          "var": 0.0327,
+          "expected_shortfall": 0.04718015873015872,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.026421255756181195,
+          "expected_shortfall": 0.03026989529233724,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.015041744440303408,
+          "expected_shortfall": 0.017232792923385587,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2025-08-29",
+      "models": {
+        "historical": {
+          "var": 0.0327,
+          "expected_shortfall": 0.04718015873015872,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.025655871500576702,
+          "expected_shortfall": 0.029393021706564115,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.014327909172592692,
+          "expected_shortfall": 0.016414977184081605,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2025-09-30",
+      "models": {
+        "historical": {
+          "var": 0.0327,
+          "expected_shortfall": 0.04718015873015872,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.025371423998656925,
+          "expected_shortfall": 0.02906714029582669,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.012219706587100955,
+          "expected_shortfall": 0.013999684281020396,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2025-10-31",
+      "models": {
+        "historical": {
+          "var": 0.0327,
+          "expected_shortfall": 0.04718015873015872,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.025581412828670668,
+          "expected_shortfall": 0.029307717047958898,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.015970025123119257,
+          "expected_shortfall": 0.01829629116624111,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2025-11-28",
+      "models": {
+        "historical": {
+          "var": 0.0327,
+          "expected_shortfall": 0.04718015873015872,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.025366944554127756,
+          "expected_shortfall": 0.029062008355160547,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.0180883150510096,
+          "expected_shortfall": 0.02072314077958897,
+          "exception": false
+        }
+      }
+    },
+    {
+      "date": "2025-12-31",
+      "models": {
+        "historical": {
+          "var": 0.0327,
+          "expected_shortfall": 0.04718015873015872,
+          "exception": false
+        },
+        "sample_gaussian": {
+          "var": 0.024964337737399703,
+          "expected_shortfall": 0.02860075600974588,
+          "exception": false
+        },
+        "ewma_gaussian": {
+          "var": 0.01273859012536751,
+          "expected_shortfall": 0.014594150740797639,
+          "exception": false
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Current-vintage historical returns cannot establish point-in-time or live model quality.",
+    "Linear asset exposures only; nonlinear products, funding, liquidity and execution costs are not modeled.",
+    "Gaussian tails are an assumption; historical tails are limited to observed window mass.",
+    "99% tails in a 252-day window have only 2.52 effective observations.",
+    "VaR coverage diagnostics do not validate expected shortfall and may have low power with rare exceptions.",
+    "No model was selected or tuned based on evaluation-period coverage; all three prespecified models are reported."
+  ]
+}
